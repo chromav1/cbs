@@ -1,0 +1,24 @@
+-- knife walkspeed
+local function setTKnifeWalkSpeed()
+    local replicatedStorage = game:FindFirstChild("ReplicatedStorage")
+    if replicatedStorage then
+        local huInfo = replicatedStorage:FindFirstChild("HUInfo")
+        if huInfo then
+            local tKnifeFolder = huInfo:FindFirstChild("T Knife")
+            if tKnifeFolder then
+                local walkSpeedValue = tKnifeFolder:FindFirstChild("WalkSpeed")
+                if walkSpeedValue then
+                    walkSpeedValue.Value = 250 -- change
+                    printl("T Knife WalkSpeed set.")
+                else
+                    printl("WalkSpeed value not found in T Knife.")
+                end
+            else
+            end
+        else
+        end
+    else
+    end
+end
+
+setTKnifeWalkSpeed()

@@ -1,0 +1,66 @@
+-- hvh scout for fun
+local function modifyScoutProperties()
+    local scout = game:FindFirstChild("ReplicatedStorage")
+        and game.ReplicatedStorage:FindFirstChild("Weapons")
+        and game.ReplicatedStorage.Weapons:FindFirstChild("Scout")
+
+    if scout then
+        local success, err = pcall(function()
+            -- Update WalkSpeed and Scoped in the HUInfo -> Scout folder
+            local huInfo = game:FindFirstChild("ReplicatedStorage")
+            if huInfo then
+                local scoutFolder = huInfo:FindFirstChild("HUInfo")
+                if scoutFolder then
+                    local scoutFolderInHU = scoutFolder:FindFirstChild("Scout")
+                    if scoutFolderInHU then
+                        local walkSpeedValue = scoutFolderInHU:FindFirstChild("WalkSpeed")
+                        if walkSpeedValue then walkSpeedValue.Value = 1500 end
+
+                        local scopedValue = scoutFolderInHU:FindFirstChild("Scoped")
+                        if scopedValue then scopedValue.Value = 1500 end
+                    end
+                end
+            end
+
+            local fireRate = scout:FindFirstChild("FireRate")
+            if fireRate then fireRate.Value = -1 end
+
+            local equipTime = scout:FindFirstChild("EquipTime")
+            if equipTime then equipTime.Value = 0.1 end
+
+            local auto = scout:FindFirstChild("Auto")
+            if auto then auto.Value = true end
+
+            local ammo = scout:FindFirstChild("Ammo")
+            if ammo then ammo.Value = -1 end
+
+            local range = scout:FindFirstChild("Range")
+            if range then range.Value = 99999999 end
+
+            local reloadTime = scout:FindFirstChild("ReloadTime")
+            if reloadTime then reloadTime.Value = 0.1 end
+
+            local storedAmmo = scout:FindFirstChild("StoredAmmo")
+            if storedAmmo then storedAmmo.Value = 34698734634 end
+
+            local rangeModifier = scout:FindFirstChild("RangeModifier")
+            if rangeModifier then rangeModifier.Value = 5555555555555 end
+
+            -- Handle Spread 
+            local spreadFolder = scout:FindFirstChild("Spread")
+            if spreadFolder then
+                for _, child in pairs(spreadFolder:GetChildren()) do
+                    if child:IsA("NumberValue") then
+                        child.Value = 0
+                    end
+                end
+            end
+        end)
+
+        if not success then
+            printl("Failed to modify Scout properties:", err)
+        end
+    end
+end
+
+modifyScoutProperties()

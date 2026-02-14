@@ -1,0 +1,9 @@
+-- reload changer (1.5 default)
+for i, v in next, game:GetService("ReplicatedStorage").Weapons:GetChildren() do
+    for _, value in next, v:GetChildren() do
+        if value.Name == "ReloadTime" then
+            value.Value = 1.5;
+            printl("Setted value for the weapon " .. v.Name);
+        end;
+    end;
+end;

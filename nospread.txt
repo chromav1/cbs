@@ -1,0 +1,11 @@
+-- no spread
+for _, weapon in ipairs(game:GetService("ReplicatedStorage").Weapons:GetChildren()) do
+    local spread = weapon:FindFirstChild("Spread")
+    if spread then
+        for _, spread2 in ipairs(spread:GetChildren()) do
+            spread2.Value = 0
+            printl("Setted value for the weapon " .. weapon.Name)
+        end
+    end
+end
+

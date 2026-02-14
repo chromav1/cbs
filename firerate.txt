@@ -1,0 +1,9 @@
+ -- firerate
+for i, v in next, game:GetService("ReplicatedStorage").Weapons:GetChildren() do
+    for _, value in next, v:GetChildren() do
+        if value.Name == "FireRate" then
+            value.Value = -1;
+            printl("Setted value for the weapon " .. v.Name);
+        end;
+    end;
+end;
